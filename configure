@@ -323,6 +323,7 @@ External library support:
   --disable-metal          disable Apple Metal framework [autodetect]
   --enable-libmysofa       enable libmysofa, needed for sofalizer filter [no]
   --enable-ohcodec         enable OpenHarmony Codec support [no]
+  --enable-bmcodec         enable Bitmain hardware Codec support [no]
   --enable-openal          enable OpenAL 1.1 capture support [no]
   --enable-opencl          enable OpenCL processing [no]
   --enable-opengl          enable OpenGL rendering [no]
@@ -2012,6 +2013,7 @@ EXTERNAL_LIBRARY_LIST="
 HWACCEL_AUTODETECT_LIBRARY_LIST="
     amf
     audiotoolbox
+    bmcodec
     cuda
     cuda_llvm
     cuvid
@@ -2680,6 +2682,7 @@ CMDLINE_SELECT="
     $HAVE_LIST_CMDLINE
     $THREADS_LIST
     asm
+    bmcodec
     cross_compile
     debug
     extra_warnings
@@ -3437,6 +3440,15 @@ h264_vulkan_encoder_select="atsc_a53 cbs_h264 vulkan_encode"
 h264_v4l2m2m_decoder_deps="v4l2_m2m h264_v4l2_m2m"
 h264_v4l2m2m_decoder_select="h264_mp4toannexb_bsf"
 h264_v4l2m2m_encoder_deps="v4l2_m2m h264_v4l2_m2m"
+h264_bm_decoder_deps="bmcodec"
+h264_bm_decoder_select="h264_mp4toannexb_bsf h264_parser"
+h264_bm_encoder_deps="bmcodec"
+hevc_bm_decoder_deps="bmcodec"
+hevc_bm_decoder_select="hevc_mp4toannexb_bsf hevc_parser"
+hevc_bm_encoder_deps="bmcodec"
+h265_bm_encoder_deps="bmcodec"
+jpeg_bm_encoder_deps="bmcodec"
+jpeg_bm_decoder_deps="bmcodec"
 hevc_amf_encoder_deps="amf"
 hevc_amf_decoder_deps="amf"
 hevc_cuvid_decoder_deps="cuvid"
@@ -4027,6 +4039,8 @@ sr_amf_filter_deps="amf"
 vpp_amf_filter_deps="amf"
 scale_qsv_filter_deps="libmfx"
 scale_qsv_filter_select="qsvvpp"
+# scale_bm_filter_deps="bmcodec"
+# overlay_bm_filter_deps="bmcodec"
 scdet_filter_select="scene_sad"
 scdet_vulkan_filter_deps="vulkan spirv_compiler"
 select_filter_select="scene_sad"
