@@ -78,6 +78,7 @@ static const char *const hw_type_names[] = {
     [AV_HWDEVICE_TYPE_VIDEOTOOLBOX] = "videotoolbox",
     [AV_HWDEVICE_TYPE_MEDIACODEC] = "mediacodec",
     [AV_HWDEVICE_TYPE_VULKAN] = "vulkan",
+    [AV_HWDEVICE_TYPE_BMCODEC] = "bmcodec",
 };
 
 enum AVHWDeviceType av_hwdevice_find_type_by_name(const char *name)

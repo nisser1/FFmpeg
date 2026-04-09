@@ -1,0 +1,42 @@
+#!/bin/bash
+
+./configure \
+    --enable-cross-compile \
+    --cross-prefix=aarch64-none-linux-gnu- \
+    --target-os=linux \
+    --arch=aarch64 \
+    --cpu=cortex-a53 \
+    --disable-static \
+    --enable-shared \
+    --enable-pic \
+    --enable-swscale \
+    --disable-vaapi \
+    --disable-hwaccel=h263_vaapi \
+    --disable-hwaccel=h264_vaapi \
+    --disable-hwaccel=hevc_vaapi \
+    --disable-hwaccel=mjpeg_vaapi \
+    --disable-hwaccel=mpeg2_vaapi \
+    --disable-hwaccel=mpeg4_vaapi \
+    --disable-hwaccel=vc1_vaapi \
+    --disable-hwaccel=vp8_vaapi \
+    --disable-hwaccel=wmv3_vaapi \
+    --enable-bmcodec \
+    --disable-decoder=h263_bm \
+    --disable-decoder=vc1_bm \
+    --disable-decoder=wmv1_bm \
+    --disable-decoder=wmv2_bm \
+    --disable-decoder=wmv3_bm \
+    --disable-decoder=mpeg1_bm \
+    --disable-decoder=mpeg2_bm \
+    --disable-decoder=mpeg4_bm \
+    --disable-decoder=mpeg4v3_bm \
+    --disable-decoder=flv1_bm \
+    --disable-decoder=cavs_bm \
+    --disable-decoder=avs_bm \
+    --disable-decoder=vp3_bm \
+    --disable-decoder=vp8_bm \
+    --disable-encoder=bmx264 \
+    --enable-zlib \
+    --extra-cflags='-I/home/nisser/work/code/A2/code/sophon_media/libsophav/jpeg/inc -I/home/nisser/work/code/A2/code/sophon_media/libsophav/video/dec/inc -I/home/nisser/work/code/A2/code/sophon_media/libsophav/video/enc/inc -I/home/nisser/work/code/A2/code/sophon_media/libsophav/bmcv/include -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/osdrv -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libisp/include -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libdrm/include -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libdrm/include/libdrm -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libdrm/include/libkms -I/home/nisser/work/code/A2/code/sophon_media/prebuilt/include -I/home/nisser/work/code/A2/code/sophon_media/prebuilt/include/opus -I/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libbmcv/include -DBM1684 -DBM1686 -DBM1688' \
+    --extra-ldflags='-L/home/nisser/work/code/A2/code/sophon_media/prebuilt/lib -Wl,-rpath=/home/nisser/work/code/A2/code/sophon_media/prebuilt/lib -L/home/nisser/work/code/A2/code/sophon_media/bmcv -L/home/nisser/work/code/A2/code/sophon_media/buildit/libsophav/video/dec -L/home/nisser/work/code/A2/code/sophon_media/buildit/libsophav/video/enc -L/home/nisser/work/code/A2/code/sophon_media/buildit/libsophav/jpeg -L/home/nisser/work/code/A2/code/sophon_media/buildit/libsophav/bmcv -L/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libbmcv/lib1131/soc -L/home/nisser/work/code/A2/code/sophon_media/libsophav/3rdparty/libisp/lib1131/soc -Wl,-rpath=/home/nisser/work/code/A2/code/sophon_media/3rdparty/libbmcv/lib1131/soc' \
+    --extra-libs='-lpthread -lrt -lssl -lcrypto -ldl -lresolv -lstdc++ -lm -lbmlib -lbmjpeg -lbmvd -lbmvenc -lbmcv -lcmodel -lispv4l2_helper -lae -laf -lawb -lcvi_bin -lcvi_bin_isp -lisp -lisp_algo -lispv4l2_adapter -lsns_full -lbo -ldrm -lkms -lopus'

@@ -214,6 +214,11 @@ enum AVFrameSideDataType {
      * Ambient viewing environment metadata, as defined by H.274.
      */
     AV_FRAME_DATA_AMBIENT_VIEWING_ENVIRONMENT,
+
+    /**
+     * BM ROI info metadata, as defined by sophon.
+     */
+    AV_FRAME_DATA_BM_ROI_INFO,
 };
 
 enum AVActiveFormatDescription {
@@ -296,6 +301,37 @@ typedef struct AVRegionOfInterest {
      */
     AVRational qoffset;
 } AVRegionOfInterest;
+
+typedef union {
+    struct {
+        int mb_force_mode;
+        int mb_qp;
+    }H264;
+
+    struct {
+        int ctu_force_mode;
+        int ctu_coeff_drop;
+
+        int sub_ctu_qp_0;
+        int sub_ctu_qp_1;
+        int sub_ctu_qp_2;
+        int sub_ctu_qp_3;
+
+        int lambda_sad_0;
+        int lambda_sad_1;
+        int lambda_sad_2;
+        int lambda_sad_3;
+    }HEVC;
+} RoiField;
+
+typedef struct AVBMRoiInfo {
+    int customRoiMapEnable;
+    int customLambdaMapEnable;
+    int customModeMapEnable;
+    int customCoefDropEnable;
+
+    RoiField field[0x40000];
+} AVBMRoiInfo;
 
 /**
  * This structure describes decoded (raw) audio or video data.
